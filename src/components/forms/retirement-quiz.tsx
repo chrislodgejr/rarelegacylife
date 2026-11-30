@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { ArrowLeft, CalendarCheck, CheckCircle2, Lock } from "lucide-react";
+import { ArrowLeft, CalendarCheck, CheckCircle2, Lock, Phone } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { formStepReporter, type FormStepReporter } from "@/lib/form-steps";
+import { quizStepLogger, type QuizStepKey, type QuizStepLogger } from "@/lib/quiz-steps";
+import { SITE } from "@/lib/site";
 import { reportFormSubmit } from "@/lib/google-ads";
 import { keepValuesOnSubmit } from "@/lib/forms/keep-values";
 import {
@@ -19,7 +21,7 @@ import { RETIREMENT_SCHEDULER_URLS } from "@/lib/constants/retirement";
 import { PROTECT_AMOUNT_TIERS, PROTECT_CONSENT_TEXT } from "@/lib/validation/forms";
 import { submitProtectRequest, type ProtectRequestState } from "@/server/actions/protect-request";
 import { sendQuizProspect } from "@/server/actions/quiz-prospect";
-import { EstimateReadyCard, Field, type ProtectTracking } from "@/components/forms/protect-form";
+import { Field, type ProtectTracking } from "@/components/forms/protect-form";
 import { SubmitButton } from "@/components/forms/submit-button";
 
 /**
@@ -110,6 +112,9 @@ export function RetirementQuiz({
   // built out like the quiz ... not one single form"), so Endless One's ad drop-off report keeps counting the same way.
   const reportRef = useRef<FormStepReporter | null>(null);
   const report: FormStepReporter = (stepName, detail) => reportRef.current?.(stepName, detail);
+  // Every step on every quiz page (src/lib/quiz-steps.ts), so the drop-off can be seen per question and per page.
+  const stepsRef = useRef<QuizStepLogger | null>(null);
+  const logStep = (key: QuizStepKey) => stepsRef.current?.(key);
   const estimateReported = useRef(false);
   const contactRef = useRef<{ email: string; phone: string } | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -161,8 +166,10 @@ export function RetirementQuiz({
       if (contactRef.current) reportFormSubmit(contactRef.current);
       contactRef.current = null;
       reportRef.current?.("submitted");
+      stepsRef.current?.("submitted");
     } else if (state.message) {
       trackEvent("quiz_error", { page });
+      stepsRef.current?.("error");
       const fields = Object.keys(state.fieldErrors ?? {}).map(stepField);
       for (const field of fields.length ? fields : ["form"]) reportRef.current?.("server_error", field);
     }
@@ -187,6 +194,17 @@ export function RetirementQuiz({
     }
   }, [index]);
 
+  useEffect(() => {
+    stepsRef.current = quizStepLogger(page, Boolean(tracking.gclid || tracking.gbraid || tracking.wbraid));
+    stepsRef.current("view");
+    // Only on load, as above.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [page]);
+
+  useEffect(() => {
+    if (step === "contact") stepsRef.current?.("contact_view");
+  }, [step]);
+
   const pick = (key: QuestionKey, value: string) => {
     setAnswers((current) => {
       // A different goal asks a different last question (age, or years), so an old answer to it no longer fits.
@@ -195,6 +213,7 @@ export function RetirementQuiz({
       return next;
     });
     trackEvent("quiz_step", { page, step: key });
+    logStep(key);
     if (key === "goal") report("goal_change", value);
     if (key === "amount_tier") report("amount", value);
     if (key === "age_or_term") report("age_or_term");
@@ -333,14 +352,20 @@ export function RetirementQuiz({
         <form
           className="mt-6 space-y-5"
           onFocusCapture={(event) => {
-            if (CONTACT_FIELDS.has((event.target as EventTarget as HTMLInputElement).name)) report("contact_start");
+            const name = (event.target as EventTarget as HTMLInputElement).name;
+            if (CONTACT_FIELDS.has(name)) report("contact_start");
+            if (name === "phone" || name === "zip_code") logStep("phone_typing");
+            else if (CONTACT_FIELDS.has(name)) logStep("contact_typing");
           }}
           onChangeCapture={(event) => {
             const field = event.target as EventTarget as HTMLInputElement;
             if (field.name === "consent_tcpa" && field.checked) report("consent");
           }}
           onClickCapture={(event) => {
-            if ((event.target as HTMLElement).closest('button[type="submit"]')) report("submit_click");
+            if ((event.target as HTMLElement).closest('button[type="submit"]')) {
+              report("submit_click");
+              logStep("submit_click");
+            }
           }}
           onInvalidCapture={(event) => {
             // The browser's own required check stops the send without telling the server; keep which field, never its value.
@@ -366,18 +391,22 @@ export function RetirementQuiz({
             {onPhone
               ? figures
                 ? "Last step. Where should we text your estimate?"
-                : "Last step. What's the best number to reach you?"
+                : `Last step. What's the best number for ${advisor.name.split(" ")[0]} to call?`
               : figures
-                ? "Almost done. Who should we send your estimate to?"
-                : "Almost done. Who should the advisor ask for?"}
+                ? "Your estimate is ready. Who should we send it to?"
+                : `Your answers are in. Who should ${advisor.name.split(" ")[0]} ask for?`}
           </h2>
+
+          {/* The screen where most quiz takers stopped (2026-11-25 to 11-29: 14 of 15 ad visitors who answered every question left here
+              without typing). It now says who will call and why, with his photo, and offers the call itself as the other way in. */}
+          <AdvisorPromise advisor={advisor} estimate={Boolean(figures)} />
 
           {/* Both screens stay in the form so nothing typed is lost going back and forth; only one shows at a time. */}
           <div className={onPhone ? "hidden" : "space-y-5"}>
-            <div aria-live="polite">{figures ? <EstimateReadyCard /> : null}</div>
             {/* First and last name are their own boxes (Chris, 2026-11-24: "first and last name should be different fields"). The
                 request still carries one full_name, joined as the form is sent, so /protect's server check is unchanged. */}
-            <div className="grid gap-4 sm:grid-cols-2">
+            {/* Side by side on phones too, so the email and Continue sit higher on the first screen. */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <Field label="First name" name="first_name" autoComplete="given-name" maxLength={80} required error={null} />
               <Field label="Last name" name="last_name" autoComplete="family-name" maxLength={80} required error={error("full_name")} />
             </div>
@@ -406,6 +435,7 @@ export function RetirementQuiz({
                   }
                 }
                 trackEvent("quiz_step", { page, step: "contact" });
+                logStep("contact_done");
                 go(index + 1);
               }}
             >
@@ -415,6 +445,18 @@ export function RetirementQuiz({
               Continue saves your name and email, so an advisor can follow up by email if you stop here.
             </p>
           </div>
+
+          <a
+            href={SITE.phone.href}
+            onClick={() => {
+              logStep("call_tap");
+              trackEvent("quiz_call_tap", { page });
+            }}
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-neutral-300 px-5 text-sm font-semibold text-[#050505] hover:border-brand-black-500"
+          >
+            <Phone aria-hidden="true" className="h-4 w-4" />
+            Rather talk now? Call {SITE.phone.display}
+          </a>
 
           <div className={onPhone ? "space-y-5" : "hidden"}>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -467,6 +509,40 @@ export function RetirementQuiz({
           </p>
         </form>
       )}
+    </div>
+  );
+}
+
+/**
+ * On the contact screens: who will call, and what for, in one short row so the fields stay on the first phone screen. No figures and
+ * no promise of a result; with an estimate it carries the estimate's own caveat (it used to be a separate card).
+ */
+function AdvisorPromise({ advisor, estimate }: { advisor: { name: string; title: string; photo?: string }; estimate: boolean }) {
+  return (
+    <div className="flex items-center gap-3 rounded-xl bg-[#F7F5EF] px-3 py-2.5">
+      {advisor.photo ? (
+        <Image
+          alt={`${advisor.name}, ${advisor.title}`}
+          className="h-11 w-11 shrink-0 rounded-full object-cover"
+          height={88}
+          src={advisor.photo}
+          width={88}
+        />
+      ) : null}
+      <p className="text-sm leading-5 text-neutral-700">
+        {estimate ? (
+          <>
+            <span className="font-semibold text-[#050505]">{advisor.name}</span>, a licensed advisor, texts your estimate and
+            compares options from dozens of insurers. A rough illustration, not a quote.
+          </>
+        ) : (
+          <>
+            <span className="font-semibold text-[#050505]">{advisor.name}</span>, a licensed advisor, compares options from dozens of
+            insurers and goes over them with you on a short, free call.
+          </>
+        )}{" "}
+        No obligation.
+      </p>
     </div>
   );
 }
