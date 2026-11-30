@@ -916,7 +916,7 @@ export const ANNUITY_GUIDES_E: Guide[] = [
           ],
         },
         paragraphs: [
-          "Rare Legacy Life Group is an independent agency, so a licensed Rare Legacy advisor can compare options from several carriers. Licensed advisors serve clients in 49 states, not including California.",
+          "Rare Legacy Life Group is an independent agency, so a licensed Rare Legacy advisor can compare options from several carriers. Our annuity advisor is licensed in AZ, DE, FL, GA, IL, IN, NE, NJ, NY, NC, OH, PA, SC and TX.",
         ],
       },
       {

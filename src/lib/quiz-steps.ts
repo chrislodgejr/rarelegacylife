@@ -22,6 +22,7 @@ export const QUIZ_STEP_KEYS = [
   "submitted",
   "error",
   "call_tap",
+  "calendar_tap",
 ] as const;
 export type QuizStepKey = (typeof QUIZ_STEP_KEYS)[number];
 export type QuizStepLogger = (step: QuizStepKey) => void;

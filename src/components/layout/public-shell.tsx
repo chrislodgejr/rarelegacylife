@@ -204,7 +204,7 @@ export function PublicFooter() {
         <div className="mx-auto max-w-7xl">
           <p className="max-w-6xl">
             Insurance products are offered through properly licensed insurance producers. Insurance
-            services are available in 49 states, excluding California, subject to individual producer
+            services are available only in states where the advising producer is licensed and appointed (retirement and annuity reviews: AZ, DE, FL, GA, IL, IN, NE, NJ, NY, NC, OH, PA, SC and TX), subject to individual producer
             licensing, carrier appointments, product approval, availability, and applicable law.
             Annuities are long-term insurance contracts and may involve surrender charges, withdrawal
             limitations, fees, market value adjustments, and tax consequences. Guarantees depend on

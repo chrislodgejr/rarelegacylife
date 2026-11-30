@@ -6,7 +6,7 @@ import { ArrowLeft, CalendarCheck, CheckCircle2, Lock, Phone } from "lucide-reac
 import { trackEvent } from "@/lib/analytics";
 import { formStepReporter, type FormStepReporter } from "@/lib/form-steps";
 import { quizStepLogger, type QuizStepKey, type QuizStepLogger } from "@/lib/quiz-steps";
-import { SITE } from "@/lib/site";
+import { RETIREMENT_ADVISOR_NPN, RETIREMENT_LICENSED_STATES, SITE, licensedStatesText } from "@/lib/site";
 import { reportFormSubmit } from "@/lib/google-ads";
 import { keepValuesOnSubmit } from "@/lib/forms/keep-values";
 import {
@@ -322,7 +322,24 @@ export function RetirementQuiz({
       {index === 0 ? (
         <div className="mt-6">
           <p className="font-premium text-2xl font-semibold leading-tight sm:text-3xl">{title}</p>
-          <p className="mt-2 text-sm leading-6 text-neutral-600">{intro}</p>
+          <p className="mt-2 text-base leading-6 text-neutral-600">{intro}</p>
+          {/* Who the visitor is dealing with, before the first tap (2026-11-30 ads report: Christian's photo, states and NPN sat
+              about 5,000 px down the page on a phone). */}
+          <div className="mt-4 flex items-center gap-3">
+            {advisor.photo ? (
+              <Image
+                alt={`${advisor.name}, ${advisor.title}`}
+                className="h-11 w-11 shrink-0 rounded-full object-cover"
+                height={88}
+                src={advisor.photo}
+                width={88}
+              />
+            ) : null}
+            <p className="text-sm leading-5 text-neutral-700">
+              <span className="font-semibold text-[#050505]">{advisor.name}</span>, licensed in{" "}
+              <span title={licensedStatesText()}>{RETIREMENT_LICENSED_STATES.length} states</span> · NPN {RETIREMENT_ADVISOR_NPN}
+            </p>
+          </div>
         </div>
       ) : null}
 
@@ -340,7 +357,7 @@ export function RetirementQuiz({
                 type="button"
                 aria-pressed={answers[step] === value}
                 onClick={() => pick(step as QuestionKey, value)}
-                className="flex min-h-14 items-center rounded-xl border border-neutral-300 px-4 py-3 text-left text-base font-medium transition hover:border-brand-black-500 aria-pressed:border-brand-black-500 aria-pressed:bg-brand-cream-50"
+                className="flex min-h-14 items-center rounded-xl border border-neutral-300 px-4 py-3 text-left text-lg font-medium transition hover:border-brand-black-500 aria-pressed:border-brand-black-500 aria-pressed:bg-brand-cream-50"
               >
                 {label}
               </button>
@@ -455,7 +472,22 @@ export function RetirementQuiz({
             className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-neutral-300 px-5 text-sm font-semibold text-[#050505] hover:border-brand-black-500"
           >
             <Phone aria-hidden="true" className="h-4 w-4" />
-            Rather talk now? Call {SITE.phone.display}
+            Call now: {SITE.phone.display}
+          </a>
+          {/* Booking before the form (2026-11-30 ads report: the calendar only appeared after submitting). Zoom's scheduler refuses to
+              load inside another page (401 in a frame, checked 11-30), so it opens on its own; it asks for the name and email itself. */}
+          <a
+            href={schedulerUrl(undefined, page)}
+            rel="noopener"
+            target="_blank"
+            onClick={() => {
+              logStep("calendar_tap");
+              trackEvent("quiz_calendar_tap", { page });
+            }}
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-neutral-300 px-5 text-sm font-semibold text-[#050505] hover:border-brand-black-500"
+          >
+            <CalendarCheck aria-hidden="true" className="h-4 w-4" />
+            Pick a time on his calendar
           </a>
 
           <div className={onPhone ? "space-y-5" : "hidden"}>
@@ -559,7 +591,7 @@ function AdvisorLine({ advisor, text }: { advisor: { name: string; title: string
           width={80}
         />
       ) : null}
-      <p className="text-sm leading-5 text-neutral-700">{text}</p>
+      <p className="text-base leading-6 text-neutral-700">{text}</p>
     </div>
   );
 }

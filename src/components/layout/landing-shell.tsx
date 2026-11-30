@@ -17,13 +17,17 @@ export function LandingShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
           <BrandLogo className="h-12 w-auto sm:h-14" lockup="horizontal" priority variant="light" />
           <a
-            aria-label={`Call ${SITE.phone.display}`}
-            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-neutral-200 bg-neutral-50 px-4 text-sm font-semibold text-neutral-800 transition hover:border-brand-black-500 hover:text-brand-black-500"
+            aria-label={`Call Christian at ${SITE.phone.display}`}
+            className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full border border-neutral-200 bg-neutral-50 px-4 text-sm font-semibold text-neutral-800 transition hover:border-brand-black-500 hover:text-brand-black-500"
             href={SITE.phone.href}
             data-track="phone_click"
           >
             <Phone aria-hidden="true" className="h-4 w-4 text-brand-black-500" />
-            <span>{SITE.phone.display}</span>
+            {/* Who answers, not just a number (2026-11-30 ads report: 55+ searchers often prefer to call). */}
+            <span className="flex flex-col items-start leading-tight">
+              <span className="text-[11px] font-medium text-neutral-500">Call Christian</span>
+              <span>{SITE.phone.display}</span>
+            </span>
           </a>
         </div>
       </header>
@@ -52,8 +56,8 @@ export function LandingShell({ children }: { children: React.ReactNode }) {
             </nav>
           </div>
           <p className="mt-5 max-w-6xl">
-            Insurance products are offered through properly licensed insurance producers. Insurance services are available in 49
-            states, excluding California, subject to individual producer licensing, carrier appointments, product approval,
+            Insurance products are offered through properly licensed insurance producers. Insurance services are available only in
+            states where the advising producer is licensed and appointed (retirement and annuity reviews: AZ, DE, FL, GA, IL, IN, NE, NJ, NY, NC, OH, PA, SC and TX), subject to individual producer licensing, carrier appointments, product approval,
             availability, and applicable law. Annuities are long-term insurance contracts and may involve surrender charges,
             withdrawal limitations, fees, market value adjustments, and tax consequences. Guarantees depend on the issuing
             insurer&apos;s claims-paying ability. Securities-related services, if offered, are offered only through appropriately
