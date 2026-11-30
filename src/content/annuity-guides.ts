@@ -112,7 +112,7 @@ export const ANNUITY_GUIDES: Guide[] = [
       "How a multi-year guaranteed annuity (MYGA) works: the guaranteed rate, the term, taxes, withdrawals, and what happens when the term ends.",
     readMinutes: 6,
     answer:
-      "A multi-year guaranteed annuity, or MYGA, is an insurance contract that pays a fixed interest rate for a set number of years, commonly three to ten. It works much like a CD from an insurance company: the rate does not change during the term and interest grows tax-deferred. Withdrawing more than the contract allows before the term ends usually brings a surrender charge.",
+      "A multi-year guaranteed annuity, or MYGA, is an insurance contract that pays a fixed interest rate for a set number of years, commonly three to ten. The rate does not change during the term and interest grows tax-deferred. Unlike a bank CD, it is not FDIC-insured: the guarantee depends on the insurer's claims-paying ability. Withdrawing more than the contract allows before the term ends usually brings a surrender charge.",
     sections: [
       {
         heading: "How it works",

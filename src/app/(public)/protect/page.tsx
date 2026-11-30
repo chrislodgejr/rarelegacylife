@@ -113,7 +113,7 @@ const faqs = [
   },
   {
     q: "Who can you help?",
-    a: "Rare Legacy is based in East Norriton, PA and works with clients in 49 states (not California), subject to licensing and product availability.",
+    a: "Rare Legacy is based in East Norriton, PA and works with clients in the states where our advisor is licensed: AZ, DE, FL, GA, IL, IN, NE, NJ, NY, NC, OH, PA, SC and TX, subject to product availability.",
   },
 ] as const;
 
@@ -155,7 +155,7 @@ export default async function ProtectPage({ searchParams }: ProtectPageProps) {
                 {[
                   { icon: ShieldCheck, label: "Principal-protection options" },
                   { icon: Landmark, label: "Independent: many carriers" },
-                  { icon: BadgeCheck, label: "Serving 49 states" },
+                  { icon: BadgeCheck, label: "Licensed in 14 states" },
                 ].map(({ icon: Icon, label }) => (
                   <li key={label} className="flex items-center gap-2">
                     <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-black-500" />
@@ -256,8 +256,10 @@ export default async function ProtectPage({ searchParams }: ProtectPageProps) {
               </h2>
               <div className="mt-6 space-y-5 text-base leading-7 text-neutral-700">
                 <p>
-                  <strong className="text-[#050505]">Fixed annuities</strong>{" "}work a lot like a CD from an insurance company:
-                  a guaranteed rate for a set number of years.
+                  <strong className="text-[#050505]">Fixed annuities</strong>{" "}pay a guaranteed rate for a set number of years.
+                  They are insurance contracts, not bank CDs: they are not FDIC-insured, the guarantee depends on the
+                  insurer&apos;s claims-paying ability, and taking out more than the contract allows early can mean a
+                  surrender charge.
                 </p>
                 <p>
                   <strong className="text-[#050505]">Fixed indexed annuities</strong>{" "}credit interest based partly on how a

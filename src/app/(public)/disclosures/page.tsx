@@ -26,7 +26,7 @@ export default function DisclosuresPage() {
           <div className="mt-10 space-y-8 text-sm leading-7 text-[#4A4F4E]">
             <Disclosure title="Licensing and availability">
               Insurance products are offered through properly licensed insurance producers.
-              Insurance services are available in 49 states, excluding California, subject to the
+              Insurance services are available only in states where the advising producer is licensed and appointed. Retirement and annuity reviews are available in AZ, DE, FL, GA, IL, IN, NE, NJ, NY, NC, OH, PA, SC and TX. Availability is subject to the
               individual producer&apos;s license, carrier appointment, product approval, availability,
               and applicable law. Products and services may not be available in every jurisdiction
               or to every person. The professional working with you will confirm availability and

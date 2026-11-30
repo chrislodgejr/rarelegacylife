@@ -544,7 +544,7 @@ export const GUIDES: Guide[] = [
     updated: "2026-10-01",
     readMinutes: 4,
     answer:
-      "Rare Legacy Life Group is a licensed life insurance and annuity agency at 59 W. Germantown Pike in East Norriton, serving Norristown, King of Prussia, Blue Bell, Plymouth Meeting, Lansdale, and the rest of Montgomery County. You can meet at our office, at your home, by phone, or by video — and we also help clients in 49 states remotely.",
+      "Rare Legacy Life Group is a licensed life insurance and annuity agency at 59 W. Germantown Pike in East Norriton, serving Norristown, King of Prussia, Blue Bell, Plymouth Meeting, Lansdale, and the rest of Montgomery County. You can meet at our office, at your home, by phone, or by video — and we also help clients remotely in the states where our advisors are licensed.",
     sections: [
       {
         heading: "What we help Montgomery County families with",
@@ -584,7 +584,7 @@ export const GUIDES: Guide[] = [
       {
         question: "Do you only work with Pennsylvania residents?",
         answer:
-          "No. We meet locally across Montgomery County and work with clients remotely in 49 states, excluding California, subject to licensing and product availability.",
+          "No. We meet locally across Montgomery County and work with clients remotely in the states where our advisors are licensed, subject to product availability.",
       },
       {
         question: "Is the consultation free?",

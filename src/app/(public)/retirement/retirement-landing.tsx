@@ -46,7 +46,7 @@ const faqs = [
   {
     question: "Can Rare Legacy work with clients outside Pennsylvania?",
     answer:
-      "Insurance services are available in 49 states, excluding California, only where the appropriate professional is properly licensed and appointed and the product is available. We will confirm availability before moving forward.",
+      "Retirement and annuity reviews are available in AZ, DE, FL, GA, IL, IN, NE, NJ, NY, NC, OH, PA, SC and TX, only where the appropriate professional is properly licensed and appointed and the product is available. We will confirm availability before moving forward.",
   },
 ];
 

@@ -342,7 +342,7 @@ const LESSONS: CourseLesson[] = [
       "If you're thinking of replacing an annuity you already own, add one more question. Will the new contract leave me clearly better off, after any surrender charges and a new surrender period? A replacement should benefit you, not just restart the clock.",
       "Next, check who you're working with. Anyone who sells an annuity must hold an insurance license in your state. You can confirm that through your state's insurance department, which usually offers a free license lookup online. The National Association of Insurance Commissioners also keeps a consumer tool for looking up agents. If someone is offering a variable annuity, they also need a securities license, and you can look that up with FINRA's free BrokerCheck tool. It only takes a few minutes, and it's worth doing every time.",
       "Then, use the free look period after you buy. Read the contract, and if it isn't what you expected, you can cancel within that window.",
-      "If you'd like a second set of eyes, that's what we're here for. Rare Legacy Life Group is an independent insurance agency, with licensed advisors in forty-nine states. We're not able to serve California. Because we're independent, we can compare options from many insurers instead of just one. You can request a free review with a licensed Rare Legacy advisor using the link below this video. We'll listen to what you're trying to do, answer your questions, and tell you honestly if an annuity doesn't fit. There's no cost and no obligation, and no pressure to decide anything.",
+      "If you'd like a second set of eyes, that's what we're here for. Rare Legacy Life Group is an independent insurance agency, and our annuity advisor is licensed in fourteen states: Arizona, Delaware, Florida, Georgia, Illinois, Indiana, Nebraska, New Jersey, New York, North Carolina, Ohio, Pennsylvania, South Carolina and Texas. Because we're independent, we can compare options from many insurers instead of just one. You can request a free review with a licensed Rare Legacy advisor using the link below this video. We'll listen to what you're trying to do, answer your questions, and tell you honestly if an annuity doesn't fit. There's no cost and no obligation, and no pressure to decide anything.",
       "Thank you for taking Annuities one oh one. We hope you feel more confident, and better prepared to ask good questions. Take care, and we'll be glad to help whenever you're ready.",
     ],
     slides: [
@@ -364,7 +364,7 @@ const LESSONS: CourseLesson[] = [
       },
       {
         heading: "A free, no-pressure review",
-        points: ["Independent agency, advisors licensed in 49 states", "Not available in California", "Request a review below this video"],
+        points: ["Independent agency", "Licensed in 14 states, including PA, NJ, NY, FL and TX", "Request a review below this video"],
       },
     ],
     keyTakeaways: [

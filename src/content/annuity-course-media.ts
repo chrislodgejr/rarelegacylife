@@ -73,7 +73,7 @@ export const ANNUITY_COURSE_MEDIA: Record<string, LessonMedia> = {
   },
   "is-an-annuity-right-for-you": {
     "audio": "/courses/annuities-101/is-an-annuity-right-for-you.mp3",
-    "seconds": 236,
+    "seconds": 244,
     "slideStarts": [
       0,
       45.3,

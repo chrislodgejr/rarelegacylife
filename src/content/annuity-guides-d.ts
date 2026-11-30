@@ -699,7 +699,7 @@ export const ANNUITY_GUIDES_D: Guide[] = [
       {
         heading: "Why many people use an independent agent",
         paragraphs: [
-          "Rates, caps, payout amounts and features differ from one insurer to the next, and they change often. An independent agent can shop several companies for the contract that fits your goal, whether that is a guaranteed rate, protected growth or lifetime income. A licensed Rare Legacy advisor can compare options from several carriers. Rare Legacy is licensed in 49 states, not including California.",
+          "Rates, caps, payout amounts and features differ from one insurer to the next, and they change often. An independent agent can shop several companies for the contract that fits your goal, whether that is a guaranteed rate, protected growth or lifetime income. A licensed Rare Legacy advisor can compare options from several carriers. Rare Legacy's annuity advisor is licensed in AZ, DE, FL, GA, IL, IN, NE, NJ, NY, NC, OH, PA, SC and TX.",
         ],
       },
       {

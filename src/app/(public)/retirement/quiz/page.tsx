@@ -46,7 +46,7 @@ export default async function RetirementQuizPage({ searchParams }: QuizPageProps
             {[
               { icon: ShieldCheck, label: "Principal-protection options" },
               { icon: Landmark, label: "Independent: many carriers" },
-              { icon: BadgeCheck, label: "Licensed advisors, 49 states" },
+              { icon: BadgeCheck, label: "Licensed in 14 states" },
             ].map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center justify-center gap-2">
                 <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-black-500" />

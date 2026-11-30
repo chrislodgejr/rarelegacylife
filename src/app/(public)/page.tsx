@@ -21,7 +21,7 @@ import { FloatingQuoteCard, HeroReveal, MotionReveal } from "@/components/ui/pre
 export const metadata = pageMetadata({
   title: "Life Insurance & Retirement Income Guidance in East Norriton, PA | Rare Legacy Life Group",
   description:
-    "Free life insurance quotes and complimentary retirement income reviews from licensed advisors in East Norriton, PA. Term, whole life, mortgage protection, final expense, and annuities in 49 states.",
+    "Free life insurance quotes and complimentary retirement income reviews from licensed advisors in East Norriton, PA. Term, whole life, mortgage protection, final expense, and annuities.",
   path: "/",
 });
 
@@ -49,7 +49,7 @@ const HOME_FAQS = [
   {
     question: "Where are you located, and do you work outside Pennsylvania?",
     answer:
-      "Our office is at 59 W. Germantown Pike in East Norriton, PA. We meet locally across Montgomery County and work with clients remotely in 49 states, excluding California, subject to licensing and product availability.",
+      "Our office is at 59 W. Germantown Pike in East Norriton, PA. We meet locally across Montgomery County and work with clients remotely in the states where our advisors are licensed, subject to product availability.",
   },
   {
     question: "How quickly will someone contact me?",
@@ -126,7 +126,7 @@ export default function HomePage() {
               <HeroReveal delay={0.48}>
                 <div className="home-hero-stats mt-8 grid max-w-lg grid-cols-3 gap-3">
                   {[
-                    ["49", "States served"],
+                    ["Local", "East Norriton office"],
                     ["2 min", "Quote request"],
                     ["$0", "Consultation"],
                   ].map(([value, label]) => (
