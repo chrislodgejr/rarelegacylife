@@ -13,16 +13,17 @@ import {
   ShieldCheck,
   Wallet,
 } from "lucide-react";
-import { RetirementQuiz } from "@/components/forms/retirement-quiz";
-import { type ProtectTracking } from "@/components/forms/protect-form";
+import { ProtectForm, type ProtectTracking } from "@/components/forms/protect-form";
 import { LandingShell } from "@/components/layout/landing-shell";
 import { Eyebrow } from "@/components/ui/section";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { ADVISORS, RETIREMENT_ADVISOR, SITE } from "@/lib/site";
+import { ADVISORS, SITE } from "@/lib/site";
 
 // The Google Ads landing page (Chris, 2026-11-07). Not indexed and not in the sitemap: it exists for paid traffic. No rates are
 // shown ("there's dozens of different products and they all have different rates"). /retirement, printed on a QR code, is
 // separate and unchanged.
+// v8 (2026-12-03, Chris: "I want to do whatever is going to drive the most leads"): back to the one-screen form (src/components/
+// forms/protect-form.tsx). The quiz lost 85% of ad visitors at its first question and none of the 5 who reached its contact screen sent it.
 // v7 (2026-11-24, Chris: "it was suppose to be built out like the quiz ... not one single form"): the form is the retirement quiz,
 // one question a screen, with the same steps reported to Endless One, the same source and the same Google Ads conversion.
 // v6 (2026-11-24, Chris: "remove the on screen estimates. they need to enter information to get the information"): back to v4,
@@ -173,13 +174,7 @@ export default async function ProtectPage({ searchParams }: ProtectPageProps) {
               </div>
             </div>
             <div id={FORM_ID} className="scroll-mt-24">
-              <RetirementQuiz
-                page="protect"
-                tracking={tracking}
-                title="See your options in about two minutes."
-                intro="Tap an answer to move on. There's nothing to type until the last step."
-                advisor={RETIREMENT_ADVISOR}
-              />
+              <ProtectForm tracking={tracking} />
               {/* Below lg, the reassurance the hero carries on wide screens, after the first question. */}
               <div className="mt-6 lg:hidden">
                 <p className="text-base leading-7 text-neutral-700">
