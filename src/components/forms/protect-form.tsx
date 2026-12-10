@@ -84,6 +84,13 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
     estimateShown.current = true;
     trackEvent("protect_estimate_view", { goal });
     reportRef.current?.("estimate", goal);
+    // Dec 3 to 9: 69 ad visitors reached "estimate ready", 64 of them on phones, and only 4 tapped into the name box below it,
+    // which sits off the bottom of a phone screen. Bring the card and the first contact box into view once, without focusing
+    // a field (that would pop the keyboard over the card).
+    window.requestAnimationFrame(() => {
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("protect-estimate")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
   }, [estimate, goal]);
 
   useEffect(() => {
@@ -206,7 +213,7 @@ export function ProtectForm({ tracking }: { tracking: ProtectTracking }) {
         />
       )}
 
-      <div id="protect-estimate" aria-live="polite">
+      <div id="protect-estimate" aria-live="polite" className="scroll-mt-20">
         {figures ? <EstimateReadyCard /> : null}
       </div>
 
